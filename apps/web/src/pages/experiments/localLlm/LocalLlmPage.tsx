@@ -27,8 +27,9 @@ const LocalLlmPage: React.FC = () => {
   const contexts = useMemo(() => data?.contexts || [], [data?.contexts]);
 
   const stats = useMemo(() => {
-    const recurringCount = tasks.filter((item) => item.frequency !== "ONCE")
-      .length;
+    const recurringCount = tasks.filter(
+      (item) => item.frequency !== "ONCE",
+    ).length;
     const pendingCount = tasks.filter(
       (item) =>
         item.frequency === "ONCE" &&
@@ -43,8 +44,9 @@ const LocalLlmPage: React.FC = () => {
           item.status === "NO_RESULT" ||
           item.status === "FAILED"),
     ).length;
-    const historyCount = tasks.filter((item) => item.frequency === "ONCE")
-      .length;
+    const historyCount = tasks.filter(
+      (item) => item.frequency === "ONCE",
+    ).length;
 
     return {
       recurringCount,
@@ -68,49 +70,38 @@ const LocalLlmPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="flex flex-col gap-5 w-full max-w-5xl mx-auto">
       {/* Header */}
       <div
         className={
-          "flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 " +
-          "border-b border-stone-200 dark:border-stone-800"
+          "flex flex-wrap items-center justify-between gap-4 pb-3 " +
+          "border-b border-gray-300 dark:border-gray-700"
         }
       >
-        <div className="flex items-center gap-3">
-          <div
-            className={
-              "w-11 h-11 rounded-xl bg-brand-primary text-white flex items-center " +
-              "justify-center shadow-md shadow-brand-primary/30"
-            }
-          >
-            <FontAwesomeIcon icon={faMicrochip} className="text-lg" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-2xl font-extrabold text-foreground m-0">
-                LocalLLM{" "}
-                <span className="text-brand-vibrant dark:text-brand-primary">
-                  Agent
-                </span>
-              </h1>
-              <span
-                className={
-                  "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 " +
-                  "dark:bg-stone-800 text-stone-600 dark:text-stone-300 border " +
-                  "border-stone-200 dark:border-stone-700 inline-flex items-center gap-1"
-                }
-              >
-                <FontAwesomeIcon icon={faLock} className="text-[10px]" />
-                {t("localLlm.readOnly", "Read-Only View")}
+        <div>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-2xl font-bold py-1 text-foreground m-0">
+              LocalLLM{" "}
+              <span className="text-brand-vibrant dark:text-brand-primary">
+                Agent
               </span>
-            </div>
-            <p className="text-xs text-stone-500 dark:text-stone-400 m-0 mt-0.5">
-              {t(
-                "localLlm.subtitle",
-                "Synced from Turso Cloud DB — scheduled tasks, execution history, and semantic contexts",
-              )}
-            </p>
+            </h1>
+            <span
+              className={
+                "px-2 py-0.5 rounded-md text-xs font-semibold bg-brand-light " +
+                "border-2 border-brand-soft text-brand-vibrant inline-flex items-center gap-1"
+              }
+            >
+              <FontAwesomeIcon icon={faLock} className="text-[10px]" />
+              {t("localLlm.readOnly", "Read-Only View")}
+            </span>
           </div>
+          <p className="text-sm text-gray-500 dark:text-gray-400 m-0">
+            {t(
+              "localLlm.subtitle",
+              "Synced from Turso Cloud DB — scheduled tasks, execution history, and semantic contexts",
+            )}
+          </p>
         </div>
 
         <SecondaryButton
@@ -132,9 +123,9 @@ const LocalLlmPage: React.FC = () => {
       </div>
 
       {/* Summary Metric Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <div className="p-3.5 rounded-xl bg-surface-card border border-stone-200 dark:border-stone-800">
-          <div className="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1.5 mb-1">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="p-4 rounded-md bg-background border border-gray-300 dark:border-gray-700">
+          <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-1">
             <FontAwesomeIcon icon={faRotate} className="text-brand-primary" />
             <span>Recurring Schedules</span>
           </div>
@@ -143,8 +134,8 @@ const LocalLlmPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-surface-card border border-stone-200 dark:border-stone-800">
-          <div className="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1.5 mb-1">
+        <div className="p-4 rounded-md bg-background border border-gray-300 dark:border-gray-700">
+          <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-1">
             <FontAwesomeIcon icon={faMicrochip} className="text-amber-500" />
             <span>Active / Pending</span>
           </div>
@@ -153,8 +144,8 @@ const LocalLlmPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-surface-card border border-stone-200 dark:border-stone-800">
-          <div className="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1.5 mb-1">
+        <div className="p-4 rounded-md bg-background border border-gray-300 dark:border-gray-700">
+          <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-1">
             <FontAwesomeIcon
               icon={faClockRotateLeft}
               className="text-green-600"
@@ -166,12 +157,9 @@ const LocalLlmPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-surface-card border border-stone-200 dark:border-stone-800">
-          <div className="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1.5 mb-1">
-            <FontAwesomeIcon
-              icon={faBookOpen}
-              className="text-purple-500"
-            />
+        <div className="p-4 rounded-md bg-background border border-gray-300 dark:border-gray-700">
+          <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-1">
+            <FontAwesomeIcon icon={faBookOpen} className="text-purple-500" />
             <span>Reference Contexts</span>
           </div>
           <div className="text-2xl font-bold text-foreground">
@@ -189,19 +177,19 @@ const LocalLlmPage: React.FC = () => {
       />
 
       {/* Main Content */}
-      <div className="mt-4">
+      <div>
         {isLoading ? (
           <div className="py-12 flex flex-col items-center justify-center gap-3">
             <Loading />
-            <span className="text-sm text-stone-500">
+            <span className="text-sm text-gray-500 dark:text-gray-400">
               Loading LocalLLM tasks & contexts from Turso...
             </span>
           </div>
         ) : error ? (
           <div
             className={
-              "p-6 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 " +
-              "dark:border-red-900 text-red-800 dark:text-red-300 flex flex-col gap-2"
+              "p-4 rounded-md bg-red-50 dark:bg-red-950/30 border-2 border-red-300 " +
+              "dark:border-red-800 text-red-800 dark:text-red-300 flex flex-col gap-2"
             }
           >
             <div className="font-bold flex items-center gap-2">

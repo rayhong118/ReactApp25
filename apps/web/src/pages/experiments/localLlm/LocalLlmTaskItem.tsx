@@ -233,16 +233,16 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
 
   const badge = getBadgeConfig();
   const pillStyle =
-    "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 " +
-    "dark:bg-stone-800 text-stone-700 dark:text-stone-200 border " +
-    "border-stone-300 dark:border-stone-600 inline-flex items-center gap-1 whitespace-nowrap";
+    "px-2 py-0.5 rounded-md text-[11px] font-semibold bg-background " +
+    "text-foreground border border-gray-300 dark:border-gray-700 " +
+    "inline-flex items-center gap-1 whitespace-nowrap";
 
   return (
     <div
-      className={`rounded-xl bg-surface-card p-5 shadow-sm transition-all border ${
+      className={`rounded-md bg-background p-4 transition-colors border ${
         task.status === "RUNNING"
-          ? "border-amber-500 ring-1 ring-amber-500/30"
-          : "border-stone-200 dark:border-stone-700 hover:border-brand-primary/60"
+          ? "border-2 border-amber-500"
+          : "border-gray-300 dark:border-gray-700 hover:border-brand-primary"
       }`}
     >
       {/* Top Row: Badges + Prompt + Read-Only Actions */}
@@ -250,7 +250,7 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
         <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
           <span
             className={
-              "px-3 py-0.5 rounded-full text-[11px] font-bold uppercase " +
+              "px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase " +
               `tracking-wider whitespace-nowrap ${badge.className}`
             }
           >
@@ -263,7 +263,7 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
               isRecurringRunning) && (
               <span
                 className={
-                  "px-2.5 py-0.5 rounded-full text-[11px] font-semibold " +
+                  "px-2 py-0.5 rounded-md text-[11px] font-semibold " +
                   "bg-amber-100 text-amber-900 dark:bg-amber-950/90 " +
                   "dark:text-amber-200 border border-amber-300 dark:border-amber-700 " +
                   "inline-flex items-center gap-1.5"
@@ -313,8 +313,8 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
             "inline-flex items-center gap-1.5 cursor-pointer " +
             (copied
               ? "border-green-600 text-green-800 dark:text-green-200 bg-green-100 dark:bg-green-950/80"
-              : "border-stone-300 dark:border-stone-600 bg-stone-50 dark:bg-stone-800 " +
-                "text-stone-800 dark:text-stone-100 hover:border-brand-primary " +
+              : "border-gray-300 dark:border-gray-700 bg-background " +
+                "text-foreground hover:border-brand-primary " +
                 "hover:text-brand-vibrant dark:hover:text-brand-primary")
           }
           title="Copy task prompt"
@@ -325,16 +325,16 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
       </div>
 
       {/* Prompt Text */}
-      <div className="text-base font-bold text-stone-900 dark:text-stone-100 mb-3 break-words leading-snug">
+      <div className="text-base font-bold text-foreground mb-3 break-words leading-snug">
         {task.prompt}
       </div>
 
       {/* Context Badges */}
       <div className="flex flex-wrap items-center gap-1.5 mb-3">
-        <span className="text-xs font-bold text-stone-700 dark:text-stone-300 inline-flex items-center gap-1.5">
+        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 inline-flex items-center gap-1.5">
           <FontAwesomeIcon
             icon={faBookOpen}
-            className="text-brand-vibrant dark:text-brand-primary text-[11px]"
+            className="text-brand-primary text-[11px]"
           />
           Context:
         </span>
@@ -346,12 +346,11 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
                 key={ctx.id}
                 type="button"
                 onClick={() => setSelectedContext(isSelected ? null : ctx)}
-                className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`px-2 py-0.5 rounded-md text-xs font-semibold border-2 transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-brand-vibrant text-white border-brand-vibrant shadow-xs"
-                    : "bg-orange-50 dark:bg-stone-800 text-orange-900 " +
-                      "dark:text-orange-200 border-orange-300 dark:border-orange-700/80 " +
-                      "hover:border-brand-vibrant dark:hover:border-brand-primary"
+                    ? "bg-brand-primary text-white border-brand-primary"
+                    : "bg-brand-light text-brand-vibrant border-brand-soft " +
+                      "hover:border-brand-primary"
                 }`}
                 title="Click to preview context content"
               >
@@ -360,7 +359,7 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
             );
           })
         ) : (
-          <span className="text-xs italic text-stone-500 dark:text-stone-400">
+          <span className="text-xs italic text-gray-500 dark:text-gray-400">
             None
           </span>
         )}
@@ -370,26 +369,26 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
       {selectedContext && (
         <div
           className={
-            "mb-3 p-3.5 rounded-lg bg-stone-100 dark:bg-stone-900 border " +
-            "border-stone-300 dark:border-stone-700 text-xs"
+            "mb-3 p-3.5 rounded-md bg-background border-2 " +
+            "border-brand-soft text-xs"
           }
         >
           <div className="flex items-center justify-between mb-1.5">
-            <span className="font-bold text-orange-800 dark:text-orange-300">
+            <span className="font-bold text-brand-vibrant dark:text-brand-primary">
               {selectedContext.name}
             </span>
             <button
               type="button"
               onClick={() => setSelectedContext(null)}
               className={
-                "font-semibold text-stone-600 dark:text-stone-300 " +
-                "hover:text-stone-900 dark:hover:text-white cursor-pointer"
+                "font-semibold text-gray-500 dark:text-gray-400 " +
+                "hover:text-foreground cursor-pointer"
               }
             >
               Close
             </button>
           </div>
-          <p className="whitespace-pre-wrap text-stone-900 dark:text-stone-100 m-0 leading-relaxed">
+          <p className="whitespace-pre-wrap text-foreground m-0 leading-relaxed">
             {selectedContext.content}
           </p>
         </div>
@@ -399,7 +398,7 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
       <div
         className={
           "flex flex-wrap items-center justify-between gap-2 pt-2.5 " +
-          "border-t border-stone-200 dark:border-stone-700"
+          "border-t border-gray-200 dark:border-gray-700"
         }
       >
         <span className="text-xs font-medium text-stone-700 dark:text-stone-300 inline-flex items-center gap-1.5">
@@ -444,21 +443,19 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
       {isExpanded && hasOutput && (
         <div
           className={
-            "mt-4 p-4 rounded-lg bg-stone-100/90 dark:bg-stone-900 border " +
-            "border-stone-300 dark:border-stone-700 border-l-4 border-l-brand-vibrant overflow-x-auto"
+            "mt-4 p-4 rounded-md bg-background border-2 border-brand-soft overflow-x-auto"
           }
           onClick={(e) => e.stopPropagation()}
         >
           {mapAlerts.length > 0 && (
             <div
               className={
-                "mb-4 p-3.5 rounded-lg bg-white dark:bg-stone-950 border " +
-                "border-stone-300 dark:border-stone-700 shadow-xs"
+                "mb-4 p-3.5 rounded-md bg-background border border-gray-300 dark:border-gray-700"
               }
             >
               <div
                 className={
-                  "text-xs font-bold uppercase tracking-wider text-orange-700 dark:text-orange-300 " +
+                  "text-xs font-bold uppercase tracking-wider text-brand-vibrant dark:text-brand-primary " +
                   "mb-2.5 flex items-center gap-1.5"
                 }
               >
@@ -470,8 +467,8 @@ export const LocalLlmTaskItem: React.FC<LocalLlmTaskItemProps> = ({
                   <div
                     key={alert.AlertID ?? idx}
                     className={
-                      "p-3 rounded-md bg-stone-50 dark:bg-stone-900 border " +
-                      "border-stone-200 dark:border-stone-700 text-xs"
+                      "p-3 rounded-md bg-background border " +
+                      "border-gray-300 dark:border-gray-700 text-xs"
                     }
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">

@@ -126,8 +126,8 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
           className={`px-3 py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer ${
             isCurrent
               ? "bg-brand-primary text-white border-brand-primary"
-              : "bg-surface-card text-foreground border-stone-200 " +
-                "dark:border-stone-700 hover:border-brand-primary hover:text-brand-vibrant"
+              : "bg-background text-foreground border-gray-300 " +
+                "dark:border-gray-700 hover:border-brand-primary hover:text-brand-vibrant"
           }`}
         >
           {i}
@@ -137,13 +137,17 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
     return pages;
   };
 
+  const sectionCountStyle =
+    "px-2 py-0.5 rounded-md bg-brand-light border border-brand-soft " +
+    "text-brand-vibrant text-[11px]";
+
   const sectionTitleStyle =
     "flex items-center gap-2 text-xs font-bold uppercase " +
-    "tracking-wider text-stone-500 dark:text-stone-400 mb-3";
+    "tracking-wider text-gray-500 dark:text-gray-400 mb-3";
 
   const pageNavButtonStyle =
-    "px-3 py-1.5 rounded-md border border-stone-200 dark:border-stone-700 " +
-    "bg-surface-card text-foreground disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed";
+    "px-3 py-1.5 rounded-md border border-gray-300 dark:border-gray-700 " +
+    "bg-background text-foreground disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed";
 
   const showRecurring = mode === "all" || mode === "recurring";
   const showHistory = mode === "all" || mode === "history";
@@ -159,18 +163,18 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
   }, [tasks, mode]);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {/* Search & Status Filter Bar */}
       <div
         className={
           "flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between " +
-          "bg-surface-card p-3.5 rounded-xl border border-stone-200 dark:border-stone-800"
+          "bg-background p-4 rounded-md border border-gray-300 dark:border-gray-700"
         }
       >
         <div className="relative flex-1">
           <FontAwesomeIcon
             icon={faMagnifyingGlass}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"
           />
           <input
             type="text"
@@ -181,9 +185,9 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
             }}
             placeholder="Filter tasks by prompt, #id, or context name..."
             className={
-              "w-full pl-8 pr-3 py-1.5 text-sm rounded-lg border border-stone-200 " +
-              "dark:border-stone-700 bg-background text-foreground " +
-              "focus:outline-none focus:border-brand-primary"
+              "w-full pl-8 pr-3 py-2 text-sm rounded-md border border-gray-300 " +
+              "dark:border-gray-700 bg-background text-foreground " +
+              "focus:outline-none focus:ring-2 focus:ring-brand-primary"
             }
           />
         </div>
@@ -191,7 +195,7 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
         <div className="flex items-center gap-2">
           <label
             htmlFor="local-llm-status-filter"
-            className="text-xs font-semibold text-stone-500 whitespace-nowrap"
+            className="text-sm font-medium text-foreground whitespace-nowrap"
           >
             {mode === "recurring" ? "Frequency:" : "Status:"}
           </label>
@@ -203,9 +207,9 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
               setCurrentPage(1);
             }}
             className={
-              "px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-200 " +
-              "dark:border-stone-700 bg-background text-foreground " +
-              "focus:outline-none focus:border-brand-primary"
+              "px-3 py-2 text-sm rounded-md border border-gray-300 " +
+              "dark:border-gray-700 bg-background text-foreground " +
+              "focus:outline-none focus:ring-2 focus:ring-brand-primary"
             }
           >
             {mode === "recurring" ? (
@@ -249,16 +253,14 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
           <div className={sectionTitleStyle}>
             <FontAwesomeIcon icon={faRotate} />
             <span>Recurring Tasks</span>
-            <span className="px-2 py-0.5 rounded-md bg-stone-200 dark:bg-stone-800 text-foreground text-[11px]">
-              {recurring.length}
-            </span>
+            <span className={sectionCountStyle}>{recurring.length}</span>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-5">
             {recurring.length === 0 ? (
               <div
                 className={
-                  "p-10 text-center text-sm text-stone-400 rounded-xl border " +
-                  "border-dashed border-stone-300 dark:border-stone-700 bg-surface-card"
+                  "p-8 text-center text-sm text-gray-500 rounded-md border " +
+                  "border-dashed border-gray-300 dark:border-gray-700 bg-background"
                 }
               >
                 No recurring tasks matching current filters.
@@ -304,11 +306,9 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
           <div className={sectionTitleStyle}>
             <FontAwesomeIcon icon={faListCheck} />
             <span>Pending Queue</span>
-            <span className="px-2 py-0.5 rounded-md bg-stone-200 dark:bg-stone-800 text-foreground text-[11px]">
-              {pending.length}
-            </span>
+            <span className={sectionCountStyle}>{pending.length}</span>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-5">
             {pending.map((t) => (
               <LocalLlmTaskItem
                 key={t.id}
@@ -332,17 +332,15 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
           <div className={sectionTitleStyle}>
             <FontAwesomeIcon icon={faClockRotateLeft} />
             <span>Completed History</span>
-            <span className="px-2 py-0.5 rounded-md bg-stone-200 dark:bg-stone-800 text-foreground text-[11px]">
-              {history.length}
-            </span>
+            <span className={sectionCountStyle}>{history.length}</span>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-5">
             {history.length === 0 ? (
               <div
                 className={
-                  "p-10 text-center text-sm text-stone-400 rounded-xl border " +
-                  "border-dashed border-stone-300 dark:border-stone-700 bg-surface-card"
+                  "p-8 text-center text-sm text-gray-500 rounded-md border " +
+                  "border-dashed border-gray-300 dark:border-gray-700 bg-background"
                 }
               >
                 No completed task history matching current filters.
@@ -358,8 +356,8 @@ export const LocalLlmTaskList: React.FC<LocalLlmTaskListProps> = ({
           {totalPages > 1 && (
             <div
               className={
-                "flex justify-center items-center gap-2 mt-8 pt-4 " +
-                "border-t border-stone-200 dark:border-stone-800"
+                "flex justify-center items-center gap-2 mt-6 pt-4 " +
+                "border-t border-gray-300 dark:border-gray-700"
               }
             >
               <button

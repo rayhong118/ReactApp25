@@ -60,11 +60,11 @@ export const LocalLlmContextList: React.FC<LocalLlmContextListProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div
         className={
           "flex flex-col sm:flex-row items-stretch sm:items-center justify-between " +
-          "gap-3 bg-surface-card p-3.5 rounded-xl border border-stone-200 dark:border-stone-800"
+          "gap-3 bg-background p-4 rounded-md border border-gray-300 dark:border-gray-700"
         }
       >
         <div className="flex items-center gap-2">
@@ -80,7 +80,7 @@ export const LocalLlmContextList: React.FC<LocalLlmContextListProps> = ({
         <div className="relative w-full sm:w-80">
           <FontAwesomeIcon
             icon={faMagnifyingGlass}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"
           />
           <input
             type="text"
@@ -88,9 +88,9 @@ export const LocalLlmContextList: React.FC<LocalLlmContextListProps> = ({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search contexts by name or content..."
             className={
-              "w-full pl-8 pr-3 py-1.5 text-sm rounded-lg border border-stone-200 " +
-              "dark:border-stone-700 bg-background text-foreground " +
-              "focus:outline-none focus:border-brand-primary"
+              "w-full pl-8 pr-3 py-2 text-sm rounded-md border border-gray-300 " +
+              "dark:border-gray-700 bg-background text-foreground " +
+              "focus:outline-none focus:ring-2 focus:ring-brand-primary"
             }
           />
         </div>
@@ -99,14 +99,14 @@ export const LocalLlmContextList: React.FC<LocalLlmContextListProps> = ({
       {filteredContexts.length === 0 ? (
         <div
           className={
-            "p-10 text-center text-sm text-stone-400 rounded-xl border border-dashed " +
-            "border-stone-300 dark:border-stone-700 bg-surface-card"
+            "p-8 text-center text-sm text-gray-500 rounded-md border border-dashed " +
+            "border-gray-300 dark:border-gray-700 bg-background"
           }
         >
           No reference contexts found.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3">
+        <div className="flex flex-col gap-5">
           {filteredContexts.map((ctx) => {
             const usageCount = taskUsageCountMap.get(ctx.id) || 0;
             const isCopied = copiedId === ctx.id;
@@ -114,25 +114,25 @@ export const LocalLlmContextList: React.FC<LocalLlmContextListProps> = ({
               <div
                 key={ctx.id}
                 className={
-                  "p-5 rounded-xl bg-surface-card border border-stone-200 " +
-                  "dark:border-stone-800 hover:border-brand-primary/50 transition-all shadow-sm"
+                  "p-4 rounded-md bg-background border border-gray-300 " +
+                  "dark:border-gray-700 transition-colors"
                 }
               >
-                <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-bold text-foreground m-0">
+                    <h3 className="text-lg font-bold text-foreground m-0">
                       {ctx.name}
                     </h3>
                     <span
                       className={
-                        "px-2.5 py-0.5 rounded-full text-[11px] font-semibold " +
-                        "bg-brand-light dark:bg-brand-soft text-brand-vibrant " +
-                        "dark:text-brand-primary border border-brand-primary/30"
+                        "px-2 py-0.5 rounded-md text-xs font-semibold " +
+                        "bg-brand-light text-brand-vibrant " +
+                        "border-2 border-brand-soft"
                       }
                     >
                       Used in {usageCount} {usageCount === 1 ? "task" : "tasks"}
                     </span>
-                    <span className="text-xs text-stone-400 font-mono">
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-mono">
                       #{ctx.id}
                     </span>
                   </div>
@@ -145,8 +145,8 @@ export const LocalLlmContextList: React.FC<LocalLlmContextListProps> = ({
                       "inline-flex items-center gap-1.5 cursor-pointer " +
                       (isCopied
                         ? "border-green-500 text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-950/40"
-                        : "border-stone-200 dark:border-stone-700 text-stone-600 " +
-                          "dark:text-stone-300 hover:border-brand-primary hover:text-brand-vibrant")
+                        : "border-gray-300 dark:border-gray-700 text-foreground " +
+                          "hover:border-brand-primary hover:text-brand-vibrant")
                     }
                     title="Copy context content"
                   >
@@ -157,15 +157,15 @@ export const LocalLlmContextList: React.FC<LocalLlmContextListProps> = ({
 
                 <div
                   className={
-                    "text-sm text-stone-700 dark:text-stone-300 whitespace-pre-wrap " +
-                    "leading-relaxed bg-stone-50 dark:bg-stone-900/60 p-3.5 rounded-lg " +
-                    "border border-stone-100 dark:border-stone-800 mb-2"
+                    "text-sm text-foreground whitespace-pre-wrap " +
+                    "leading-relaxed bg-background p-3.5 rounded-md " +
+                    "border-2 border-brand-soft mb-2"
                   }
                 >
                   {ctx.content}
                 </div>
 
-                <div className="text-xs text-stone-400">
+                <div className="text-xs text-gray-500 dark:text-gray-400">
                   Created: {toLocalDate(ctx.created_at).toLocaleString()}
                 </div>
               </div>
