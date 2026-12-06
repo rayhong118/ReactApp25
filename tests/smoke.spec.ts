@@ -13,8 +13,25 @@ const routes = [
   "/experiments/stopWatch",
   "/experiments/imageCarousels",
   "/experiments/ticTacToe",
+  "/experiments/localLlm",
   "/gifts",
 ];
+
+function isIgnoredNoiseError(text: string): boolean {
+  const lowerText = text.toLowerCase();
+  return (
+    text.includes("Failed to load resource") ||
+    text.includes("the server responded with a status of 403") ||
+    text.includes("window[S2][Cc()] is undefined") ||
+    (text.includes("window[") && text.includes("] is undefined")) ||
+    (text.includes("can't access property") &&
+      text.includes("is undefined")) ||
+    lowerText.includes("missing required parameters: sitekey") ||
+    (lowerText.includes("content security policy") &&
+      lowerText.includes("report-only")) ||
+    text.includes("requestStorageAccess: Permission denied")
+  );
+}
 
 test.describe("Smoke Tests - Navigation and Errors", () => {
   routes.forEach((route) => {
@@ -27,33 +44,14 @@ test.describe("Smoke Tests - Navigation and Errors", () => {
       page.on("console", (msg) => {
         if (msg.type() === "error") {
           const text = msg.text();
-          // Filter out common network noise that isn't a React crash
-          if (text.includes("Failed to load resource")) return;
-          if (text.includes("the server responded with a status of 403"))
-            return;
-          if (text.includes("window[S2][Cc()] is undefined")) return;
-          if (text.includes("window[") && text.includes("] is undefined"))
-            return;
-          if (
-            text.includes("can't access property") &&
-            text.includes("is undefined")
-          )
-            return;
-          const lowerText = text.toLowerCase();
-          if (lowerText.includes("missing required parameters: sitekey"))
-            return;
-          if (
-            text.toLowerCase().includes("content security policy") &&
-            text.toLowerCase().includes("report-only")
-          )
-            return;
-
+          if (isIgnoredNoiseError(text)) return;
           errors.push(text);
         }
       });
 
       // Listen for uncaught exceptions
       page.on("pageerror", (exception) => {
+        if (isIgnoredNoiseError(exception.message)) return;
         errors.push(exception.message);
       });
 

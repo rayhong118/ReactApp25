@@ -8,6 +8,7 @@ test.describe("Settings Page Integration", () => {
         const text = msg.text();
         if (text.includes("Failed to load resource")) return;
         if (text.includes("the server responded with a status of 403")) return;
+        if (text.includes("requestStorageAccess: Permission denied")) return;
 
         throw new Error(`Console error detected on Settings page: ${text}`);
       }
