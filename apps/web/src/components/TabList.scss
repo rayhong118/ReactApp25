@@ -1,27 +1,43 @@
 .tablist {
   width: 100%;
   display: flex;
-  gap: 8px;
-  box-shadow: inset 0 -4px 0 0 var(--color-brand-soft);
+  gap: 0.25rem;
+  box-shadow: inset 0 -1px 0 0 #d1d5db;
   overflow-x: auto;
+}
+
+.dark .tablist {
+  box-shadow: inset 0 -1px 0 0 #374151;
 }
 
 .tab {
   cursor: pointer;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem 0.5rem 0 0;
-  border: 2px solid var(--color-brand-soft);
-  border-bottom: none;
-  transition: all 0.2s ease-in-out;
-  font-weight: bold;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   white-space: nowrap;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  transition:
+    color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+
   &:hover {
-    background-color: var(--color-brand-secondary);
-    color: var(--color-brand-secondary-text);
+    color: var(--color-foreground);
   }
+
   &.active {
-    background-color: var(--color-brand-primary);
-    color: var(--color-background);
-    border-color: var(--color-brand-primary);
+    color: var(--color-brand-vibrant);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 0 var(--color-brand-primary);
+  }
+}
+
+.dark .tab {
+  color: #9ca3af;
+
+  &.active {
+    color: var(--color-brand-primary);
   }
 }
