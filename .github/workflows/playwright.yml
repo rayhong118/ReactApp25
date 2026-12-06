@@ -18,7 +18,7 @@ jobs:
       - name: Build projects
         run: node common/scripts/install-run-rush.js build --to @react-app-25/e2e-tests
       - name: Install Playwright Browsers
-        run: node ../common/scripts/install-run-rushx.js install-browsers
+        run: node ../common/scripts/install-run-rushx.js install-browsers chromium
         working-directory: tests
       - name: Run Playwright tests
         run: node ../common/scripts/install-run-rushx.js test --project=chromium
