@@ -1,5 +1,6 @@
 import { atom, useAtomValue, useSetAtom } from "jotai";
-import type { IEatQuery, TEatSort, TUserRatings } from "./Eat.types";
+import type { IEatQuery, TEatSort } from "./Eat.types";
+import { useFetchCurrentUserRestaurantRatings } from "./hooks/hooks";
 
 /**
  * Atoms for search query that will be used to fetch data from Firestore
@@ -29,26 +30,12 @@ export const useUpdateFilterSearchQueryCityAndState = () => {
 };
 
 /**
- * Atoms for current user's ratings
+ * Hook for current user's rating of a specific restaurant.
+ * Backed by the shared React Query cache so EatCard, EatDetail, and EatNoteInput
+ * all trigger/receive updates consistently.
  */
-export const currentUserRestaurantRatingsAtom = atom<TUserRatings>({});
-
-export const useGetCurrentUserRestaurantRatings = () =>
-  useAtomValue(currentUserRestaurantRatingsAtom);
-
 export const useGetCurrentUserRestaurantRating = (restaurantId: string) => {
-  const ratingAtom = atom(
-    (get) => get(currentUserRestaurantRatingsAtom)[restaurantId] || 0,
-  );
-  return useAtomValue(ratingAtom);
-};
-
-export const useSetCurrentUserRestaurantRatings = () =>
-  useSetAtom(currentUserRestaurantRatingsAtom);
-
-export const useUpdateCurrentUserRestaurantRatings = () => {
-  const setRatings = useSetCurrentUserRestaurantRatings();
-  return (value: TUserRatings) => {
-    setRatings((currentRatings) => ({ ...currentRatings, ...value }));
-  };
+  const { data } = useFetchCurrentUserRestaurantRatings();
+  if (!restaurantId) return 0;
+  return data?.[restaurantId] ?? 0;
 };

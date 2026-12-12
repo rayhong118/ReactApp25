@@ -395,7 +395,6 @@ export const useFetchCurrentUserRestaurantRatings = () => {
       return {};
     },
     refetchOnWindowFocus: false,
-    refetchOnMount: false,
     refetchOnReconnect: false,
     retry: false,
     staleTime: Infinity,
@@ -459,7 +458,14 @@ export const useSubmitRestaurantRating = () => {
         newRating: rating,
       });
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
+      queryClient.setQueryData<TUserRatings>(
+        ["restaurant-rating", variables.userId],
+        (old) => ({
+          ...(old || {}),
+          [variables.restaurantId]: variables.rating,
+        }),
+      );
       queryClient.invalidateQueries({
         queryKey: ["restaurant-rating"],
       });

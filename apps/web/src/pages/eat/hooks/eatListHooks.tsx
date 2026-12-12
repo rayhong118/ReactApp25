@@ -1,14 +1,9 @@
-import { useEffect } from "react";
 import {
   useGetFilterSearchQuery,
-  useSetCurrentUserRestaurantRatings,
   useGetEatSort,
   useSetEatSort,
 } from "../EatAtoms";
-import {
-  useFetchCurrentUserRestaurantRatings,
-  useGetRestaurants,
-} from "./hooks";
+import { useGetRestaurants } from "./hooks";
 import type { TEatSort } from "../Eat.types";
 import { useEatTestMode } from "./useEatTestMode";
 import { MOCK_RESTAURANT } from "../EatMockData";
@@ -50,16 +45,6 @@ export const useRestaurantList = () => {
     fetchNextPage,
     isFetchingNextPage,
   } = useGetRestaurants(eatQuery, orderBy);
-
-  const { data: currentUserRatings } = useFetchCurrentUserRestaurantRatings();
-  const setCurrentUserRatings = useSetCurrentUserRestaurantRatings();
-
-  useEffect(() => {
-    // populate currentUserRatings for each restaurant
-    if (currentUserRatings) {
-      setCurrentUserRatings(currentUserRatings);
-    }
-  }, [currentUserRatings, setCurrentUserRatings]);
 
   const allRestaurantsFromHook = restaurants?.pages.flatMap(
     (page) => page.restaurants,

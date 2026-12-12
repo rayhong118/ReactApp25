@@ -30,9 +30,7 @@ export const EatNoteInput = ({
     useAddRestaurantNote(restaurantId);
 
   useEffect(() => {
-    if (currentRating !== 0 && rating === 0) {
-      setRating(currentRating);
-    }
+    setRating(currentRating);
   }, [currentRating]);
 
   const onHandleNoteSubmit = (e: React.FormEvent<HTMLFormElement>) => {
